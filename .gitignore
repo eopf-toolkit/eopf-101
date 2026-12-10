@@ -3,3 +3,6 @@ _book/
 .venv/
 eopf_101.egg-info/
 index.tex
+.devcontainer/
+
+**/*.quarto_ipynb

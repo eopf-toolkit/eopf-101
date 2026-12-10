@@ -94,7 +94,7 @@ book:
     - references.qmd
 
 execute:
-  eval: true
+  eval: false
   timeout: 300
   error: false
   warning: false
