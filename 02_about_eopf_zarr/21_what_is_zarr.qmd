@@ -20,19 +20,7 @@ In our journey to understand **cloud-optimised Earth Observation** (EO) data, we
 
 <hr>
 
-## What Is Zarr?
 
-**Zarr** is an open-source, cloud-native protocol for storing multi-dimensional arrays. It is specifically designed to work well with cloud storage and larger-scale computing systems and can be seen as a cloud-native alternative to older formats like HDF5 or NetCDF.
-
-Key advantage to traditional formats is that the Zarr specification stores large multi-dimensional arrays in **chunks**, which are smaller pieces of the larger array. Chunks can be accessed individually, or multiple chunks can be read and written in parallel, making data access highly **efficient**.
-
-Zarr works across different storage systems, including local file systems, cloud object storage, as well as distributed file systems, offering a greater **flexibility** compared to traditional file formats.
-
-In addition, Zarr embeds **metadata** directly alongside the data. This makes Zarr **self-descriptive**, as each data array contains descriptive information about itself, such as data type, dimensions or additional attributes.
-
-::: {.callout-note}
-Pro tip: Learn more about Zarr in the official [Zarr Documentation](https://zarr.dev/) and the [Zarr V3 storage specification](https://zarr-specs.readthedocs.io/en/latest/v3/core/index.html)
-:::
 
 ## Components of Zarr
 Zarr is organised in a **human-readable**, **hierarchical** structure using simple JSON metadata files and is composed of `groups and stores`, `chunks` and `metadata`:

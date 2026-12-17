@@ -24,40 +24,43 @@ The volume of EO data has grown exponentially in recent years. The Copernicus pr
 
 ![Data generated from Copericus](./../img/sentinel_size.png)
 
+
+
 Traditional file formats, like `SAFE` (Standard Archive Format for Europe) are optimised for efficient archiving and distributing data. This means that we often download the data from an entire overpass, even if we only need to access a small part of it.
-
-With growing data volumes, this becomes a challenge. To picture the different nature of challenges we come across, let us compare a traditional local workflow with a cloud-based workflow:
-
-- **Traditional local workflow**: When working locally, we download much more data than we need, and we are constrained by the compute and storage capacity of the local system. However, an advantage of working locally is that data and compute are close together, meaning that there is not much delay in accessing the data.
-
-- **Cloud-based workflow**: Cloud environments overcome the limitations local workflows have. A cloud environment offers limitless storage and compute capacity. On the contrary, data storage, compute, and you the destination are far apart. There is an additional time for data to travel between the storage location, processing resources and us. This time is referred to as **data latency**.
-
-::: {.callout-note}
-**Data latency** refers to the time it takes for data to be transmitted or processed from cloud storage to your computer. In local workflows, data latency is minimal, whereas in cloud-based workflows, data latency needs to be optimised.
-:::
-
-### Analogy: Comparing local and cloud-based workflows with ordering a pizza
-To understand the principal concept, let us compare local and cloud-based workflows with ordering a pizza. Local workflows are similar to placing an order at a pizza store on your street. It is quick since the **data** (pizza) is easily accessible, but we can only choose from what the local pizza store offers.
-
-On the other hand, cloud-based workflows are comparable to ordering a pizza from a pizza store in a different city or even country. This option allows you to order different types of pizzas, which are not available in the pizza store on your street. While we might have more options to choose from, the time between order and delivery can become a challenge. The time until your pizza from a different town or country arrives at your house is called **data latency**.
-
-Hence, the overall goal with cloud-based workflows is to minimise **data latency** as much as possible. This is why traditional data formats need to be cloud-optimised.
 
 ## What's SAFE?
 
-The [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/) (CDSE) distributes Sentinel-1, Sentinel-2 and Sentinel-3 data in the **SAFE**  format.<br>
+The [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/) (CDSE) distributes Sentinel-1, Sentinel-2 and Sentinel-3 data in the **SAFE**  format. SAFE was designed to be the standard format for archiving and conveying EO data within ESA's archiving facilities.
 
-SAFE was designed to be the standard format for archiving and conveying EO data within ESA's archiving facilities.
+![Example of a Sentinel-2 L2A SAFE file](./../img/safe.jpg)
 
-The Sentinel-SAFE format wraps a folder containing image data in a binary data format (jpg2000) and product metadata in XML. This flexibility allows the format to be scalable enough to represent all levels of Sentinel products.
+The Sentinel-SAFE format wraps a folder containing image data in a binary data format (jpg2000) and product metadata (XML). This flexibility allows the format to be scalable enough to represent all levels of Sentinel products.
+
+## Traditional to Cloud EO Workflow
+
+With growing data volumes, downloading and accessing specific information within a dataset becomes a challenge. To picture the different nature of challenges we come across, let us compare a traditional local workflow with a cloud-based workflow:
+
+- **Traditional local workflow**: When working locally, we download much more data than we need, and we are constrained by the compute and storage capacity of our local system. However, an advantage of working locally is that the data and the compute process are close together, meaning that there is not much delay in accessing the data.
+
+- **Cloud-based workflow**: Cloud environments overcome these limitations. A cloud environment offers limitless storage and compute capacity. The disadvantage: data storage, compute, and you the destination are far apart. There is an additional time for data to travel between the storage location, processing resources and us. This time is referred to as **data latency**.
+
+::: {.callout-note}
+**Data latency** is the time it takes for data to be transmitted or processed from cloud storage to your computer. In local workflows, data latency is minimal, whereas in cloud-based workflows, data latency needs to be optimised.
+:::
+
+### Analogy: Comparing local and cloud-based workflows with ordering a pizza
+
+To understand the principal concept, let us compare local and cloud-based workflows with ordering a pizza.<br>
+
+Local workflows are similar to placing an order at a pizza store on your street. It is quick since the **data** (pizza) is easily accessible, but we can only choose from what the local pizza store offers.
+
+On the other hand, cloud-based workflows are comparable to ordering a pizza from a pizza store in a different city or even country. This option allows you to order different types of pizzas, which are not available in the pizza store on your street. While we might have more options to choose from, the time between order and delivery can become a challenge. The time until the pizza from a different town or country arrives at your house is the **data latency**.
+
+Hence, the overall goal with cloud-based workflows is to minimise **data latency** as much as possible. Thats the reason for traditional data formats would benefit of being cloud-optimised.
 
 
-For example, if we want to do an analysis of the area of a single city over a decade.  
-
-
-
-## Characteristics of cloud-optimised formats
-Cloud-optimised formats are optimised to minimise data latency. By allowing for an efficient retrieval of smaller, specific chunks of information rather than downloading an entire file. Accessing a smaller data subset also reduces the costs associated with data transfer and data processing.
+## Characteristics of cloud-optimised raster formats
+Cloud-optimised formats are optimised to minimise data latency. They are able to do so by allowing an efficient retrieval of data in smaller pieces; specific chunks of data rather than downloading an entire file. Accessing a smaller data subset also reduces the costs associated with data transfer and data processing.
 
 Cloud-optimised geospatial data formats have the following characteristics:
 
@@ -70,58 +73,38 @@ Cloud-optimised geospatial data formats have the following characteristics:
 When accessing data over the internet (e.g. through object stores in the cloud), latency is high compared to local storage, so it is recommended to fetch lots of data in fewer reads.
 :::
 
-## Cloud-Optimised Geospatial Raster Formats
-For satellite data, two main cloud-optimised formats are being used:
+For satellite data, EO data distributers work with two main cloud-optimised formats:
 
 - **Cloud-Optimised GeoTIFF (COG)**: Optimised for 2D image data and originates from the traditional `GeoTIFF` format, and
 - **Zarr**: Used and designed for complex, n-dimensional data structures and originates from the traditional formats `netCDF` and `HDF5`.
 
-### Cloud-optimised GeoTIFF (COG)
-COGs have been widely used as a cloud-native format for satellite imagery and improve the standard GeoTIFF format by:
+EOPF decided to approach the Sentinel-Data disemination through Zarr.
 
-- Organising data into **tiles**: Dividing the data into smaller, manageable squares (like 512x512 pixels).
-- Including lower-resolution previews: Having pre-generated, less detailed versions of the data. This allows for fast and efficient data visualisations.
+## What Is Zarr?
 
-A key feature of COGs is the **Internal File Directory** (IFD), which acts like an internal index. This allows for retrieving only the parts of the data needed using simple web requests. For example, it is possible to access just the tiles covering Paris from a large Sentinel-2 image of Europe.
+**Zarr** is an open-source, cloud-native protocol for storing multi-dimensional arrays. It is specifically designed to work well with cloud storage and larger-scale computing systems and can be seen as a cloud-native alternative to older formats like **HDF5** or **NetCDF**.
 
-![COG structure. Retrieved from CNG documentation](./../img/cogtiff.png)
+Key advantage to traditional formats is that the Zarr specification stores large multi-dimensional arrays in **chunks**, which are **smaller pieces** of the **larger array**. Chunks can be accessed individually, or **multiple chunks** can be **read and written in parallel**, making data access highly **efficient**.
 
-### Multi-dimensional Array Storage with Zarr
-Zarr is the cloud-optimised version for the traditional formats `netCDF` and `HDF5`, and is specifically designed for storing and accessing large n-dimensional arrays in the cloud by:
-
-- **Chunking**: Breaking large arrays into smaller pieces that can be accessed independently
-- **Compression**: Each chunk can be compressed individually for efficient storage
-- **Hierarchical Organisation**: Arrays are organised in groups, similar to folders in a filesystem
-- **Cloud-Native Access**: Optimised for reading partial data over HTTP
-- **Parallel I/O**: Multiple chunks can be read or written simultaneously
-- **Self-Description**: Rich metadata is stored alongside the data using JSON
+Zarr works across different storage systems, including local file systems, cloud object storage, as well as distributed file systems, offering a greater **flexibility** compared to traditional file formats. It embeds **metadata** directly alongside the data. This makes it **self-descriptive**, as each data array contains descriptive information about itself, such as data type, dimensions or additional attributes.
 
 This makes Zarr particularly well-suited as a storage format for processing Earth observation data in the cloud.
 
 ![Zarr's hierarchical organization showing stores, groups, arrays, and chunks](./../img/zarr-terminology-hierarchy.png)
 
-### When to use COG versus Zarr?
-The table below compares some features of COG and Zarr:
+::: {.callout-note}
+Pro tip: Learn more about Zarr in the official [Zarr Documentation](https://zarr.dev/) and the [Zarr V3 storage specification](https://zarr-specs.readthedocs.io/en/latest/v3/core/index.html)
+:::
 
-| Feature | Zarr | COG |
-|------|---------|---------|
-| Structure | Multi-file chunks | Single file |
-| Access | Parallel | Sequential |
-| Compression | Differently per-chunk | Whole-file |
-| Scales | Multi-scale in single file | Separate, pre-generated lower-resolution files |
+## GeoZarr: One step forward
 
-<br>
-Based on the structure and capabilities for each format, **COGs** are used when:
+Zarr stores arrays. **GeoZarr** adds three modular Zarr Conventions that can be adopted incrementally and evolve independently. In a nutshell, they tell any tool where the data is on Earth and how to display it:
 
-- You work with two-dimensional raster data (like satellite images or elevation models)
-- You need to easily visualise or access specific geographic areas without loading the entire dataset.
-- Interoperability with existing GIS software is important, as COG is a widely adopted standard.
+- **Multiscales** : Encoding pyramid information for multi-resolution data
+- **Projection** : CRS and datum encoding for geospatial data
+- **Spatial** : Array indices to spatial coordinates relationship
 
-On the other hand, **Zarr** is more often used when:
 
-- You deal with large, multi-dimensional datasets that might be updated or modified.
-- You are performing complex analyses that involve accessing different parts of the data in parallel.
-- An efficient handling of different resolutions or variables within a single dataset is required.
 
 ::: {.callout-note}
 Zarr vs COG: Want to learn more about the differences and similarities of COG and Zarr? Then we recommend the following blog post by Julia Signell and Jarrett Keifer from Element84, where they discuss "[Is Zarr the new COG?](https://element84.com/software-engineering/is-zarr-the-new-cog/)"

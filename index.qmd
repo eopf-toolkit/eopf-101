@@ -16,7 +16,7 @@ Across six chapters, EOPF 101 gradually introduces you to the EOPF Sentinel Zarr
 
 * **Chapter 1 - About EOPF**
   * [Introduction to the EOPF](./01_about_eopf/11_about_eopf.qmd)
-  * [About Cloud-Optimised Formats](./01_about_eopf/12_about_cloudoptimized_formats.qmd)
+  * [About Cloud-Optimised Formats](./01_about_eopf/12_from_safe_to_geozarr.qmd)
   * [EOPF Sentinel Zarr products](./01_about_eopf/13_overview_eopf_datasets.qmd)
 
 * **Chapter 2 - About EOPF Zarr**

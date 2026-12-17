@@ -25,11 +25,11 @@ book:
     - part: "**About EOPF**"
       chapters:
         - 01_about_eopf/11_about_eopf.qmd
-        - 01_about_eopf/12_about_cloudoptimized_formats.qmd
+        - 01_about_eopf/12_from_safe_to_geozarr.qmd
         - 01_about_eopf/13_overview_eopf_datasets.qmd
-    - part: "**About EOPF Zarr**"
+        - 02_about_eopf_zarr/21_what_is_zarr.qmd      
+    - part: "**Discover EOPF Zarr**"
       chapters:
-       - 02_about_eopf_zarr/21_what_is_zarr.qmd
        - 02_about_eopf_zarr/22_zarr_structure_S1GRD.ipynb
        - 02_about_eopf_zarr/23_S1_basic_operations.ipynb
        - 02_about_eopf_zarr/24_zarr_struct_S2L2A.ipynb
