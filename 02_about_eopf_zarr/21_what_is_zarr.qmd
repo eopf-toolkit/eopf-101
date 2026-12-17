@@ -20,24 +20,6 @@ In our journey to understand **cloud-optimised Earth Observation** (EO) data, we
 
 <hr>
 
-
-
-## Components of Zarr
-Zarr is organised in a **human-readable**, **hierarchical** structure using simple JSON metadata files and is composed of `groups and stores`, `chunks` and `metadata`:
-
-### Groups and Stores
-**Groups** and **stores** are concepts that allow Zarr to differentiate between (i) where the data is stored (**stores**) and (ii) how it is organised (**groups**). A **group** is a container for logically organising the data, similar to folders in a file system. A **store** defines where the data is stored; it can be, e.g. a bucket in the cloud or a directory on a disk.
-
-### Chunks
-Zarr divides arrays into smaller, independent pieces (**chunks**). Through chunking, it is possible to retrieve and process specific areas without loading the complete dataset. Its organisation into chunks is the main reason for Zarr's high performance. Chunks are saved as binary files inside a `/c` directory and are further organised through nested folder paths based on their index, e.g. `c/0/0/0` for the chunk position `[0,0.0]`.
-
-### Metadata
-Zarr uses descriptive **metadata** to describe the individual arrays but also the full hierarchy of the dataset. Metadata is stored in `zarr.json` files and is available on the array, group and store levels. This structured metadata approach makes Zarr datasets **self-descriptive** and easy to navigate.
-
-The graphic below shows an overview of all relevant Zarr components.
-
-![Zarr conceptual structure and overview of Zarr components](./../img/zarr_str.png){fig-align="center"}
-
 ## EOPF Zarr Structure
 The ESA EOPF defines `Zarr` as the encoding format for the [EOPF Sentinel Zarr Samples Service](https://zarr.eopf.copernicus.eu/). The Zarr encoding is well aligned with ESA's objective of enhancing the accessibility of Sentinel data by modernising the previous `.SAFE` encoding into a flexible, cloud-native structure. The cloud-native nature of `zarr` is expected to broaden the applications of the Sentinel data within the geospatial community while maintaining data quality and established algorithms.
 

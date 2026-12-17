@@ -82,11 +82,22 @@ ESA, through the EOPF project decided to approach the Sentinel-Data distribution
 
 **Zarr** is an open-source, cloud-native protocol for storing multi-dimensional arrays. It is specifically designed to work well with cloud storage and larger-scale computing systems. It can be seen as the cloud-native alternative to older formats like **HDF5** or **NetCDF**.
 
-A key advantage to traditional formats is that the **Zarr specification** stores large multi-dimensional arrays in **chunks**, which are **smaller pieces** of the **larger array**. Chunks can be accessed individually, or **multiple chunks** can be **read and written in parallel**, making data access highly **efficient**.
+A key advantage to traditional formats is that the **Zarr specification** stores large multi-dimensional arrays in **chunks**, which are **smaller pieces** of the **larger array**. Chunks can be accessed individually, or **multiple chunks** can be **read and written in parallel**, making data access highly **efficient**. The graphic below shows an overview of all relevant Zarr components.
 
-![Zarr's hierarchical organization showing stores, groups, arrays, and chunks](./../img/zarr-terminology-hierarchy.png)
+![Zarr conceptual structure and overview of Zarr components](./../img/zarr_str.png){fig-align="center"}
 
-Zarr works across different storage systems, including local file systems, cloud object storage, as well as distributed file systems, offering a greater **flexibility** compared to traditional file formats. It embeds **metadata** directly alongside the data. This makes it **self-descriptive**, as each data array contains descriptive information about itself, such as data type, dimensions or additional attributes.
+### Components of Zarr
+Zarr is organised in a **human-readable**, **hierarchical** structure using simple JSON metadata files and is composed of `groups and stores`, `chunks` and `metadata`:
+
+### Groups and Stores
+**Groups** and **stores** are concepts that allow Zarr to differentiate between (i) where the data is stored (**stores**) and (ii) how it is organised (**groups**). A **group** is a container for logically organising the data, similar to folders in a file system. A **store** defines where the data is stored; it can be, e.g. a bucket in the cloud or a directory on a disk.
+
+### Chunks
+Zarr divides arrays into smaller, independent pieces (**chunks**). Through chunking, it is possible to retrieve and process specific areas without loading the complete dataset. Its organisation into chunks is the main reason for Zarr's high performance. Chunks are saved as binary files inside a `/c` directory and are further organised through nested folder paths based on their index, e.g. `c/0/0/0` for the chunk position `[0,0.0]`.
+
+### Metadata
+Zarr uses descriptive **metadata** to describe the individual arrays but also the full hierarchy of the dataset. Metadata is stored in `zarr.json` files and is available on the array, group and store levels. This structured metadata approach makes Zarr datasets **self-descriptive** and easy to navigate.
+
 
 This makes Zarr particularly well-suited as a storage format for processing Earth observation data in the cloud.
 
@@ -110,7 +121,9 @@ Zarr vs COG: Want to learn more about the differences and similarities of COG an
 Through intensive collaboration with the Zarr community, the [EOPF Explorer](https://explorer.eopf.copernicus.eu/) has developed and released foundational conventions that enable interoperable, efficient access to geospatial data across the entire EO ecosystem.
 
 ## Conclusion
-In this section, we explored the reasoning for the transition of traditional to  **cloud-optimised** workflows. By understanding the core characteristics of **cloud-optimised formats** and looking specifically at **Zarr**, you now have a solid foundation for appreciating how **EOPF innovations** are making geospatial data more accessible, efficient, and powerful in the cloud.
+In this section, we explored the reasoning for the transition of traditional to  **cloud-optimised** workflows. 
+We learned that Zarr works across different storage systems, offers a greater **flexibility** compared to traditional file formats and embeds **metadata** directly alongside the data making it **self-descriptive**. Moreover we learned the advantages that GeoZarr brings to 
+By understanding the core characteristics of **Zarr**, you now have a solid foundation for appreciating how **EOPF innovations** are making geospatial data more accessible, efficient, and powerful in the cloud.
 
 ## What's next?
 Now that we have an idea of the available cloud-optimised formats for satellite imagery and the reason why we need to optimise traditional formats for the cloud, in the next [section](./13_overview_eopf_datasets.qmd), we will explore the EOPF data products that are being re-processed as part of the EOPF Zarr Sample Service.
