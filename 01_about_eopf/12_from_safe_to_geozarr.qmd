@@ -7,14 +7,14 @@ format: html
 
 ### Introduction
 
-In this section, we will dive into **cloud-optimised geospatial formats**. We explore why these new formats are important and will introduce you to two common cloud-optimised data formats specifically for raster files.
+In this section, we will dive into the path **Sentinel Data** followed through its **SAFE** to **Zarr** EOPF journey. We explore why traditional EO workflows benefit from Zarr and the GeoZarr convention.
 
 
 ### What we will learn
 
-- ☁️ What do we need to cloud-optimise geospatial data?
-- 🏛️ Differences between traditional and cloud-native workflows
-- 📖 What are the main characteristics of cloud-optimised formats?
+- ☁️ Why do we need to cloud-optimise geospatial data?
+- 🏛️ Differences between traditional and cloud-native workflows.
+- 🧊 What are the main characteristics of Zarr and Geozarr?
 
 
 <hr>
@@ -24,13 +24,11 @@ The volume of EO data has grown exponentially in recent years. The Copernicus pr
 
 ![Data generated from Copericus](./../img/sentinel_size.png)
 
+Traditional file formats, like **SAFE** (Standard Archive Format for Europe) are optimised for efficient archiving and distributing data. This means that we often download the data from an entire overpass, even if we only need to access a small part of it.
 
+## What is SAFE?
 
-Traditional file formats, like `SAFE` (Standard Archive Format for Europe) are optimised for efficient archiving and distributing data. This means that we often download the data from an entire overpass, even if we only need to access a small part of it.
-
-## What's SAFE?
-
-The [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/) (CDSE) distributes Sentinel-1, Sentinel-2 and Sentinel-3 data in the **SAFE**  format. SAFE was designed to be the standard format for archiving and conveying EO data within ESA's archiving facilities.
+The [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/) (CDSE) distributes Sentinel-1, Sentinel-2 and Sentinel-3 data in the **SAFE**  format. SAFE was designed to be the standard format for archiving and conveying EO data within ESA's facilities.
 
 ![Example of a Sentinel-2 L2A SAFE file](./../img/safe.jpg)
 
@@ -38,7 +36,7 @@ The Sentinel-SAFE format wraps a folder containing image data in a binary data f
 
 ## Traditional to Cloud EO Workflow
 
-With growing data volumes, downloading and accessing specific information within a dataset becomes a challenge. To picture the different nature of challenges we come across, let us compare a traditional local workflow with a cloud-based workflow:
+With growing data volumes, downloading and accessing specific information within a dataset becomes a challenge. To picture the different challenges we come across, let us compare a traditional local workflow with a cloud-based one:
 
 - **Traditional local workflow**: When working locally, we download much more data than we need, and we are constrained by the compute and storage capacity of our local system. However, an advantage of working locally is that the data and the compute process are close together, meaning that there is not much delay in accessing the data.
 
@@ -60,14 +58,14 @@ Hence, the overall goal with cloud-based workflows is to minimise **data latency
 
 
 ## Characteristics of cloud-optimised raster formats
-Cloud-optimised formats are optimised to minimise data latency. They are able to do so by allowing an efficient retrieval of data in smaller pieces; specific chunks of data rather than downloading an entire file. Accessing a smaller data subset also reduces the costs associated with data transfer and data processing.
+Cloud-optimised formats are optimised to minimise data latency. They do so by allowing an efficient retrieval of data in smaller pieces; specific chunks of data rather than downloading an entire file. Accessing a smaller data subset also reduces the costs associated with data transfer and data processing.
 
 Cloud-optimised geospatial data formats have the following characteristics:
 
 - Data is **accessible over an HTTP protocol**.
+- **Metadata** can be accessed in one read.
 - **Read-Oriented**, as it supports partial and parallel reads.
 - Data is **organised in internal groupings (such as chunks, tiles, shards)** for efficient subsetting, distributed processing and data access in memory.
-- **Metadata** can be accessed in one read.
 
 ::: {.callout-note}
 When accessing data over the internet (e.g. through object stores in the cloud), latency is high compared to local storage, so it is recommended to fetch lots of data in fewer reads.
@@ -78,19 +76,19 @@ For satellite data, EO data distributers work with two main cloud-optimised form
 - **Cloud-Optimised GeoTIFF (COG)**: Optimised for 2D image data and originates from the traditional `GeoTIFF` format, and
 - **Zarr**: Used and designed for complex, n-dimensional data structures and originates from the traditional formats `netCDF` and `HDF5`.
 
-EOPF decided to approach the Sentinel-Data disemination through Zarr.
+ESA, through the EOPF project decided to approach the Sentinel-Data distribution through Zarr.
 
-## What Is Zarr?
+## What is Zarr?
 
-**Zarr** is an open-source, cloud-native protocol for storing multi-dimensional arrays. It is specifically designed to work well with cloud storage and larger-scale computing systems and can be seen as a cloud-native alternative to older formats like **HDF5** or **NetCDF**.
+**Zarr** is an open-source, cloud-native protocol for storing multi-dimensional arrays. It is specifically designed to work well with cloud storage and larger-scale computing systems. It can be seen as the cloud-native alternative to older formats like **HDF5** or **NetCDF**.
 
-Key advantage to traditional formats is that the Zarr specification stores large multi-dimensional arrays in **chunks**, which are **smaller pieces** of the **larger array**. Chunks can be accessed individually, or **multiple chunks** can be **read and written in parallel**, making data access highly **efficient**.
+A key advantage to traditional formats is that the **Zarr specification** stores large multi-dimensional arrays in **chunks**, which are **smaller pieces** of the **larger array**. Chunks can be accessed individually, or **multiple chunks** can be **read and written in parallel**, making data access highly **efficient**.
+
+![Zarr's hierarchical organization showing stores, groups, arrays, and chunks](./../img/zarr-terminology-hierarchy.png)
 
 Zarr works across different storage systems, including local file systems, cloud object storage, as well as distributed file systems, offering a greater **flexibility** compared to traditional file formats. It embeds **metadata** directly alongside the data. This makes it **self-descriptive**, as each data array contains descriptive information about itself, such as data type, dimensions or additional attributes.
 
 This makes Zarr particularly well-suited as a storage format for processing Earth observation data in the cloud.
-
-![Zarr's hierarchical organization showing stores, groups, arrays, and chunks](./../img/zarr-terminology-hierarchy.png)
 
 ::: {.callout-note}
 Pro tip: Learn more about Zarr in the official [Zarr Documentation](https://zarr.dev/) and the [Zarr V3 storage specification](https://zarr-specs.readthedocs.io/en/latest/v3/core/index.html)
@@ -100,18 +98,19 @@ Pro tip: Learn more about Zarr in the official [Zarr Documentation](https://zarr
 
 Zarr stores arrays. **GeoZarr** adds three modular Zarr Conventions that can be adopted incrementally and evolve independently. In a nutshell, they tell any tool where the data is on Earth and how to display it:
 
-- **Multiscales** : Encoding pyramid information for multi-resolution data
+- **Multiscales** : Encoding pyramid information for multi-resolution data (a consideration derived from **COGs**)
 - **Projection** : CRS and datum encoding for geospatial data
 - **Spatial** : Array indices to spatial coordinates relationship
 
-
-
 ::: {.callout-note}
 Zarr vs COG: Want to learn more about the differences and similarities of COG and Zarr? Then we recommend the following blog post by Julia Signell and Jarrett Keifer from Element84, where they discuss "[Is Zarr the new COG?](https://element84.com/software-engineering/is-zarr-the-new-cog/)"
+
 :::
 
+Through intensive collaboration with the Zarr community, the [EOPF Explorer](https://explorer.eopf.copernicus.eu/) has developed and released foundational conventions that enable interoperable, efficient access to geospatial data across the entire EO ecosystem.
+
 ## Conclusion
-In this section, we explored the fundamental concepts of **cloud-optimised geospatial formats**. By understanding the core characteristics of these formats and by looking at specific examples like **Zarr**, you now have a solid foundation for appreciating how these innovations are making geospatial data more accessible, efficient, and powerful in the cloud.
+In this section, we explored the reasoning for the transition of traditional to  **cloud-optimised** workflows. By understanding the core characteristics of **cloud-optimised formats** and looking specifically at **Zarr**, you now have a solid foundation for appreciating how **EOPF innovations** are making geospatial data more accessible, efficient, and powerful in the cloud.
 
 ## What's next?
 Now that we have an idea of the available cloud-optimised formats for satellite imagery and the reason why we need to optimise traditional formats for the cloud, in the next [section](./13_overview_eopf_datasets.qmd), we will explore the EOPF data products that are being re-processed as part of the EOPF Zarr Sample Service.
