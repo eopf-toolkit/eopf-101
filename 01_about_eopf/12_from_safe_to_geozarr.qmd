@@ -40,7 +40,7 @@ With growing data volumes, downloading and accessing specific information within
 
 - **Traditional local workflow**: When working locally, we download much more data than we need, and we are constrained by the compute and storage capacity of our local system. However, an advantage of working locally is that the data and the compute process are close together, meaning that there is not much delay in accessing the data.
 
-- **Cloud-based workflow**: Cloud environments overcome these limitations. A cloud environment offers limitless storage and compute capacity. The disadvantage: data storage, compute, and you the destination are far apart. There is an additional time for data to travel between the storage location, processing resources and us. This time is referred to as **data latency**.
+- **Cloud-based workflow**: Cloud environments overcome these limitations. A cloud environment offers limitless storage and compute capacity. It also enables the lazy loading capability; it created a map of all our calculations and triggers computation only when we request it. The disadvantage: data storage, compute, and you the destination are far apart.There is an additional time for data to travel between the storage location, processing resources and us. This time is referred to as **data latency**.
 
 ::: {.callout-note}
 **Data latency** is the time it takes for data to be transmitted or processed from cloud storage to your computer. In local workflows, data latency is minimal, whereas in cloud-based workflows, data latency needs to be optimised.
@@ -76,6 +76,11 @@ For satellite data, EO data distributers work with two main cloud-optimised form
 - **Cloud-Optimised GeoTIFF (COG)**: Optimised for 2D image data and originates from the traditional `GeoTIFF` format, and
 - **Zarr**: Used and designed for complex, n-dimensional data structures and originates from the traditional formats `netCDF` and `HDF5`.
 
+::: {.callout-note}
+Zarr vs COG: Want to learn more about the differences and similarities of COG and Zarr? Then we recommend the following blog post by Julia Signell and Jarrett Keifer from Element84, where they discuss "[Is Zarr the new COG?](https://element84.com/software-engineering/is-zarr-the-new-cog/)"
+
+:::
+
 ESA, through the EOPF project decided to approach the Sentinel-Data distribution through Zarr.
 
 ## What is Zarr?
@@ -89,15 +94,14 @@ A key advantage to traditional formats is that the **Zarr specification** stores
 ### Components of Zarr
 Zarr is organised in a **human-readable**, **hierarchical** structure using simple JSON metadata files and is composed of `groups and stores`, `chunks` and `metadata`:
 
-### Groups and Stores
-**Groups** and **stores** are concepts that allow Zarr to differentiate between (i) where the data is stored (**stores**) and (ii) how it is organised (**groups**). A **group** is a container for logically organising the data, similar to folders in a file system. A **store** defines where the data is stored; it can be, e.g. a bucket in the cloud or a directory on a disk.
+#### Groups and Stores
+**Groups** and **stores** are concepts that allow Zarr to differentiate between where the data is stored (**stores**) and how it is organised (**groups**). A **group** is a container for logically organising the data, similar to folders in a file system. A **store** defines where the data is stored; it can be, e.g. a bucket in the cloud or a directory on a disk.
 
-### Chunks
+#### Chunks
 Zarr divides arrays into smaller, independent pieces (**chunks**). Through chunking, it is possible to retrieve and process specific areas without loading the complete dataset. Its organisation into chunks is the main reason for Zarr's high performance. Chunks are saved as binary files inside a `/c` directory and are further organised through nested folder paths based on their index, e.g. `c/0/0/0` for the chunk position `[0,0.0]`.
 
-### Metadata
+#### Metadata
 Zarr uses descriptive **metadata** to describe the individual arrays but also the full hierarchy of the dataset. Metadata is stored in `zarr.json` files and is available on the array, group and store levels. This structured metadata approach makes Zarr datasets **self-descriptive** and easy to navigate.
-
 
 This makes Zarr particularly well-suited as a storage format for processing Earth observation data in the cloud.
 
@@ -113,17 +117,12 @@ Zarr stores arrays. **GeoZarr** adds three modular Zarr Conventions that can be 
 - **Projection** : CRS and datum encoding for geospatial data
 - **Spatial** : Array indices to spatial coordinates relationship
 
-::: {.callout-note}
-Zarr vs COG: Want to learn more about the differences and similarities of COG and Zarr? Then we recommend the following blog post by Julia Signell and Jarrett Keifer from Element84, where they discuss "[Is Zarr the new COG?](https://element84.com/software-engineering/is-zarr-the-new-cog/)"
-
-:::
-
 Through intensive collaboration with the Zarr community, the [EOPF Explorer](https://explorer.eopf.copernicus.eu/) has developed and released foundational conventions that enable interoperable, efficient access to geospatial data across the entire EO ecosystem.
 
 ## Conclusion
 In this section, we explored the reasoning for the transition of traditional to  **cloud-optimised** workflows. 
-We learned that Zarr works across different storage systems, offers a greater **flexibility** compared to traditional file formats and embeds **metadata** directly alongside the data making it **self-descriptive**. Moreover we learned the advantages that GeoZarr brings to 
+We learned Zarr conceptual structure and how it works across different storage systems, offering a greater **flexibility** compared to traditional file formats. Moreover we learned the advantages that GeoZarr brings to EO workflows.
 By understanding the core characteristics of **Zarr**, you now have a solid foundation for appreciating how **EOPF innovations** are making geospatial data more accessible, efficient, and powerful in the cloud.
 
 ## What's next?
-Now that we have an idea of the available cloud-optimised formats for satellite imagery and the reason why we need to optimise traditional formats for the cloud, in the next [section](./13_overview_eopf_datasets.qmd), we will explore the EOPF data products that are being re-processed as part of the EOPF Zarr Sample Service.
+Now that we have an idea of how SAFE evolved to Zarr for Sentinel imagery and the reason why we need to optimise traditional formats for the cloud, in the next [section](./13_overview_eopf_datasets.qmd), we will explore the EOPF products and we will dive deep into `EOPF Zarr` format.
